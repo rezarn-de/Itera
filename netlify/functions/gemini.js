@@ -31,9 +31,10 @@ exports.handler = async (event) => {
     return { statusCode: 500, body: JSON.stringify({ error: 'GEMINI_API_KEY is not set in Netlify environment variables.' }) }
   }
 
-  let base64, mimeType, country, fileName
+  let base64, mimeType, country, fileName, language
   try {
     const body = JSON.parse(event.body || '{}')
+    language = body.language === 'en' ? 'en' : 'de'
     base64 = body.base64
     mimeType = body.mimeType || 'application/pdf'
     country = body.country
@@ -63,8 +64,8 @@ Important:
 - Return the tariff code relevant to ${countryName}.
 - Also include the generic HS code when you can determine it.
 - Use the country-specific tariff classification for ${countryName} (${country}); do not apply another country's tariff codes or duty rates.
-- Write product names and categories in German.
-- If the document lacks enough detail to determine a code or duty rate, use "Nicht bestimmt" for that field and set confidence to "low". Do not invent missing information.
+- Write product names and categories in ${language === 'en' ? 'English' : 'German'}.
+- If the document lacks enough detail to determine a code or duty rate, use "${language === 'en' ? 'Not determined' : 'Nicht bestimmt'}" for that field and set confidence to "low". Do not invent missing information.
 - If a product cannot be confidently classified, set confidence to "low".
 - Respond ONLY with a valid JSON object — no markdown, no explanation, no extra text.
 
@@ -227,6 +228,7 @@ Use confidence "high", "medium", or "low" according to the available product det
     }
 
     result.country = country;
+    result.language = language;
     let analysisId = null;
 
     if (reservationId) {

@@ -47,6 +47,9 @@ exports.handler = async (event) => {
     };
   }
 
+  const language = answers.language === 'en' ? 'en' : 'de';
+  const localText = (de, en) => language === 'en' ? en : de;
+
   const pick = (...values) => values.find(v => typeof v === 'string' && v.trim()) || '';
   const origin = pick(answers.hqcountry, answers.hq_country, answers.origin) || 'Deutschland';
   const target = pick(answers.targetmarket, answers.target_market, answers.target) || 'Lateinamerika';
@@ -105,7 +108,9 @@ Nutze GENAU diese Struktur und GENAU diese Schlüssel:
 }
 
 Regeln:
-- Antworte vollständig auf Deutsch.
+- Schreibe alle Freitext-Auswertungen, readinesslevel und Empfehlungen auf ${language === 'en' ? 'Englisch' : 'Deutsch'}.
+- JSON-Schlüssel, die fünf Dimensionsnamen und risklevel bleiben unverändert wie im Schema. risklevel bleibt hoch/mittel/niedrig, unabhängig von der Ausgabesprache.
+- Übersetze origin und target bei englischer Ausgabe in die entsprechenden englischen Ländernamen. Firmen- und Personennamen nicht übersetzen.
 - overallscore und jeder score müssen ganze Zahlen von 0 bis 100 sein.
 - risklevel darf nur "hoch", "mittel" oder "niedrig" sein.
 - dimensions muss genau 5 Objekte enthalten.
@@ -226,38 +231,39 @@ ${JSON.stringify(answers, null, 2)}
         score: toScore(d.score, 0),
         risklevel: toRisk(d.risklevel || d.risk_level),
         gaps: toStringArray(d.gaps, [
-          'Weitere Analyse erforderlich',
-          'Antworten müssen vertieft werden'
+          localText("Weitere Analyse erforderlich", "Further analysis required"),
+          localText("Antworten müssen vertieft werden", "Answers require further exploration")
         ]).slice(0, 4),
         solutions: toStringArray(d.solutions, [
-          'Priorisierte Maßnahmen definieren',
-          'Verantwortlichkeiten festlegen'
+          localText("Priorisierte Maßnahmen definieren", "Define priority actions"),
+          localText("Verantwortlichkeiten festlegen", "Assign responsibilities")
         ]).slice(0, 4)
       };
     });
 
     const result = {
+      language,
       origin: String(parsed.origin || origin),
       target: String(parsed.target || target),
       overallscore: toScore(parsed.overallscore ?? parsed.overall_score, 0),
       readinesslevel: String(
         parsed.readinesslevel ||
         parsed.readiness_level ||
-        'Weitere Prüfung erforderlich'
+        localText("Weitere Prüfung erforderlich", "Further review required")
       ),
       dimensions: normalizedDimensions,
       priorityactions: toStringArray(
         parsed.priorityactions ?? parsed.priority_actions,
         [
-          'Die größten Risiken priorisieren',
-          'Interne Verantwortlichkeiten klären',
-          'Konkrete nächste Schritte definieren'
+          localText("Die größten Risiken priorisieren", "Prioritise the greatest risks"),
+          localText("Interne Verantwortlichkeiten klären", "Clarify internal responsibilities"),
+          localText("Konkrete nächste Schritte definieren", "Define specific next steps")
         ]
       ).slice(0, 3),
       marketentryrecommendation: String(
         parsed.marketentryrecommendation ??
         parsed.market_entry_recommendation ??
-        'Eine vertiefte Bewertung und ein priorisierter Maßnahmenplan werden empfohlen.'
+        localText("Eine vertiefte Bewertung und ein priorisierter Maßnahmenplan werden empfohlen.", "A more detailed assessment and a prioritised action plan are recommended.")
       )
     };
 

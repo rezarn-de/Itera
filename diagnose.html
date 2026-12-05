@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="assets/js/platform-i18n.js"></script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Diagnose – Iteras</title>
@@ -774,7 +775,7 @@ async function submitDiagnose(){
         'Content-Type': 'application/json',
         Authorization: 'Bearer ' + sessionData.session.access_token
       },
-      body: JSON.stringify(answers)
+      body: JSON.stringify({ ...answers, language: window.IterasI18n.language })
     });
 
     const raw = await res.json().catch(() => ({
@@ -829,8 +830,8 @@ function showResults(r){
         <div class="score-circle" style="background:${scoreColor(overall)}22;color:${scoreColor(overall)}">${overall}</div>
         <div class="flex-1">
           <div class="text-xs uppercase tracking-widest text-[#0F4C5C] font-bold mb-1">Gesamtergebnis</div>
-          <div class="text-2xl font-black text-slate-900 mb-1">${esc(r.readinesslevel ?? r.readiness_level ?? '')}</div>
-          <div class="text-sm text-slate-500">${esc(r.origin||'')} → ${esc(r.target||'')}</div>
+          <div class="text-2xl font-black text-slate-900 mb-1"><span data-i18n-ignore translate="no">${esc(r.readinesslevel ?? r.readiness_level ?? '')}</span></div>
+          <div class="text-sm text-slate-500"><span data-i18n-ignore translate="no">${esc(r.origin||'')}</span> → <span data-i18n-ignore translate="no">${esc(r.target||'')}</span></div>
         </div>
         <button onclick="exportResultPDF()" class="px-4 py-2 rounded-xl bg-[#0F4C5C] text-white text-sm font-medium">
           <span class="material-symbols-outlined align-middle text-base mr-1">download</span>PDF exportieren
@@ -856,11 +857,11 @@ function showResults(r){
           <div class="grid md:grid-cols-2 gap-4 text-sm">
             <div>
               <div class="font-semibold text-slate-700 mb-2">Lücken identifiziert</div>
-              <ul class="space-y-1">${(d.gaps||[]).map(g=>`<li class="flex gap-2 text-slate-600"><span class="text-red-400 mt-0.5">●</span>${esc(g)}</li>`).join('')}</ul>
+              <ul class="space-y-1">${(d.gaps||[]).map(g=>`<li class="flex gap-2 text-slate-600"><span class="text-red-400 mt-0.5">●</span><span data-i18n-ignore translate="no">${esc(g)}</span></li>`).join('')}</ul>
             </div>
             <div>
               <div class="font-semibold text-slate-700 mb-2">Empfohlene Maßnahmen</div>
-              <ul class="space-y-1">${(d.solutions||[]).map(s=>`<li class="flex gap-2 text-slate-600"><span class="text-green-500 mt-0.5">●</span>${esc(s)}</li>`).join('')}</ul>
+              <ul class="space-y-1">${(d.solutions||[]).map(s=>`<li class="flex gap-2 text-slate-600"><span class="text-green-500 mt-0.5">●</span><span data-i18n-ignore translate="no">${esc(s)}</span></li>`).join('')}</ul>
             </div>
           </div>
         </div>
@@ -876,7 +877,7 @@ function showResults(r){
       <ol class="space-y-3">
         ${actions.map((a,i)=>`<li class="flex gap-3 text-sm">
           <span class="w-7 h-7 rounded-full bg-[#0F4C5C] text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">${i+1}</span>
-          <span class="text-slate-700">${esc(a)}</span>
+          <span class="text-slate-700"><span data-i18n-ignore translate="no">${esc(a)}</span></span>
         </li>`).join('')}
       </ol>
     </div>
@@ -887,7 +888,7 @@ function showResults(r){
         <span class="material-symbols-outlined">lightbulb</span>
         Empfehlung
       </div>
-      <p class="text-sm text-white/90 leading-relaxed">${esc(r.marketentryrecommendation ?? r.market_entry_recommendation ?? '')}</p>
+      <p class="text-sm text-white/90 leading-relaxed"><span data-i18n-ignore translate="no">${esc(r.marketentryrecommendation ?? r.market_entry_recommendation ?? '')}</span></p>
     </div>
 
     <!-- New diagnosis button -->
