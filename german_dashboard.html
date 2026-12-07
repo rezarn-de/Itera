@@ -1820,14 +1820,14 @@
     try {
       const [usageResponse, historyResponse] = await Promise.all([
         supabase.from('demo_tariff_usage')
-          .select('used_at, reserved_until')
+          .select('used_count, reserved_until')
           .eq('user_id', accountAuth.user.id)
           .maybeSingle(),
 
         supabase.from('tariff_analyses')
           .select('id')
           .eq('user_id', accountAuth.user.id)
-          .limit(1)
+          .limit(3)
       ]);
 
       if (usageResponse.error || historyResponse.error) {
@@ -1835,9 +1835,9 @@
       }
 
       const usage = usageResponse.data;
-      const used =
-        Boolean(usage?.used_at) ||
-        Boolean(historyResponse.data?.length);
+      const usedCount = Math.max(Number(usage?.used_count) || 0, historyResponse.data?.length || 0);
+      const remaining = Math.max(0, 3 - usedCount);
+      const used = remaining === 0;
 
       const until = Date.parse(usage?.reserved_until || '');
       const running = Number.isFinite(until) && until > Date.now();
@@ -1845,10 +1845,10 @@
       window.demoTariffBlocked = used || running;
 
       message.textContent = used
-        ? 'Ihre Demo-Zollanalyse wurde verwendet. Ihre gespeicherten Ergebnisse bleiben verfügbar.'
+        ? 'Ihre drei Demo-Zollanalysen wurden verwendet. Ihre gespeicherten Ergebnisse bleiben verfügbar.'
         : running
           ? 'Für Ihr Konto läuft bereits eine Zollanalyse. Bitte warten Sie auf das Ergebnis.'
-          : 'Demozugang: Eine erfolgreiche Zollanalyse enthalten. Fehlgeschlagene Analysen verbrauchen das Guthaben nicht.';
+          : `${remaining} von 3 Demo-Zollanalysen verfügbar. Fehlgeschlagene Analysen verbrauchen das Guthaben nicht.`;
 
       if (!used && running) {
         tariffAllowanceTimer = setTimeout(

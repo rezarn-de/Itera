@@ -539,7 +539,12 @@
   "Die Anmeldung konnte nicht bestätigt werden. Bitte erneut anmelden.": "Sign-in could not be verified. Please sign in again.",
   "Der Zugriff konnte nicht geprüft werden.": "Access could not be verified.",
   "Für dieses Konto ist kein Zugang eingerichtet.": "No access has been configured for this account.",
-  "Die Zugriffsprüfung ist derzeit nicht erreichbar.": "Access verification is currently unavailable."
+  "Die Zugriffsprüfung ist derzeit nicht erreichbar.": "Access verification is currently unavailable.",
+  "1 von 3 Demo-Zollanalysen verfügbar. Fehlgeschlagene Analysen verbrauchen das Guthaben nicht.": "1 of 3 demo customs analyses available. Failed analyses do not use your allowance.",
+  "2 von 3 Demo-Zollanalysen verfügbar. Fehlgeschlagene Analysen verbrauchen das Guthaben nicht.": "2 of 3 demo customs analyses available. Failed analyses do not use your allowance.",
+  "3 von 3 Demo-Zollanalysen verfügbar. Fehlgeschlagene Analysen verbrauchen das Guthaben nicht.": "3 of 3 demo customs analyses available. Failed analyses do not use your allowance.",
+  "Ihre drei Demo-Zollanalysen wurden verwendet. Ihre gespeicherten Ergebnisse bleiben verfügbar.": "Your three demo customs analyses have been used. Your saved results remain available.",
+  "Ihre drei Demo-Zollanalysen wurden bereits verwendet. Ihre gespeicherten Ergebnisse bleiben verfügbar.": "Your three demo customs analyses have already been used. Your saved results remain available."
 };
   for (const [de,en] of Object.entries(translations)) { dictionary.set(normalise(de),en); dictionary.set(normalise(de).toLocaleLowerCase("de"),en); }
   let language = 'de';

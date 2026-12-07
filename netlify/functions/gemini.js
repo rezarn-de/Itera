@@ -139,7 +139,7 @@ Use confidence "high", "medium", or "low" according to the available product det
         return reply(409, {
           code: 'DEMO_LIMIT_REACHED',
           error:
-            'Ihre Demo-Zollanalyse wurde bereits verwendet. ' +
+            'Ihre drei Demo-Zollanalysen wurden bereits verwendet. ' +
             'Ihre gespeicherten Ergebnisse bleiben verfügbar.'
         });
       }
