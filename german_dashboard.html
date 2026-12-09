@@ -1540,6 +1540,7 @@
     <label for="tariff-country" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Zielland auswählen</label>
     <select id="tariff-country" class="w-full md:w-72 rounded-lg border border-outline/20 bg-white px-4 py-3 text-sm text-on-surface focus:border-[#0F4C5C] focus:ring-2 focus:ring-[#0F4C5C]/20 outline-none transition-all">
       <option value="">Bitte auswählen</option>
+      <option value="DE">Deutschland</option>
       <option value="MX">Mexiko</option>
       <option value="AR">Argentinien</option>
       <option value="BO">Bolivien</option>
@@ -2882,7 +2883,7 @@ async function runTariffAnalysis() {
     }
 
     if (!country) throw new Error('Bitte wählen Sie ein Zielland aus.')
-    const supportedCountries = ['MX', 'AR', 'BO', 'BR', 'CL', 'CO', 'EC', 'PY', 'PE', 'UY', 'VE']
+    const supportedCountries = ['DE', 'MX', 'AR', 'BO', 'BR', 'CL', 'CO', 'EC', 'PY', 'PE', 'UY', 'VE']
     if (!supportedCountries.includes(country)) throw new Error('Dieses Zielland wird derzeit nicht unterstützt.')
     if (!window.getTariffUser) throw new Error('Die Anmeldung wird noch geladen. Bitte versuchen Sie es gleich erneut.')
     const user = await window.getTariffUser()

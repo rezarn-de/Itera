@@ -4,6 +4,7 @@ const { quotaRpc } = require('./lib/quota');
 const { randomUUID } = require('node:crypto');
 
 const supportedCountries = new Map([
+  ['DE', 'Germany'],
   ['MX', 'Mexico'],
   ['AR', 'Argentina'],
   ['BO', 'Bolivia'],
